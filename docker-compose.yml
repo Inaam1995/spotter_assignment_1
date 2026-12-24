@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${LISTEN:-127.0.0.1:8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+    develop:
+      # For development, with "docker compose up --watch": when you save a file, the app gets it and restarts.
+      watch:
+        - path: requirements.txt
+          action: rebuild
+        - path: .
+          action: sync+restart
+          target: /app

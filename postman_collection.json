@@ -1,0 +1,210 @@
+{
+  "info": {
+    "name": "Fuel route API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "New York to Los Angeles",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/route/?start=New York, NY&finish=Los Angeles, CA",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "New York, NY"
+            },
+            {
+              "key": "finish",
+              "value": "Los Angeles, CA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chicago to Dallas",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/route/?start=Chicago, IL&finish=Dallas, TX",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "Chicago, IL"
+            },
+            {
+              "key": "finish",
+              "value": "Dallas, TX"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Short trip, fits in one tank",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/route/?start=Los Angeles, CA&finish=San Francisco, CA",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "Los Angeles, CA"
+            },
+            {
+              "key": "finish",
+              "value": "San Francisco, CA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "From a street address",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/route/?start=1600 Pennsylvania Ave NW, Washington, DC&finish=Miami, FL",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "1600 Pennsylvania Ave NW, Washington, DC"
+            },
+            {
+              "key": "finish",
+              "value": "Miami, FL"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Error: place outside the USA",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/route/?start=Toronto, Canada&finish=Dallas, TX",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "Toronto, Canada"
+            },
+            {
+              "key": "finish",
+              "value": "Dallas, TX"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Error: no stations within range",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/route/?start=San Francisco, CA&finish=Seattle, WA",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "San Francisco, CA"
+            },
+            {
+              "key": "finish",
+              "value": "Seattle, WA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Map page",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/map/?start=New York, NY&finish=Los Angeles, CA",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "map",
+            ""
+          ],
+          "query": [
+            {
+              "key": "start",
+              "value": "New York, NY"
+            },
+            {
+              "key": "finish",
+              "value": "Los Angeles, CA"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ trip.start }} to {{ trip.finish }}</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+    main { padding: 0 20px 20px; overflow-x: auto; }
+    #map { height: 60vh; }
+    th, td { padding: 4px 20px 4px 0; text-align: left; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <main>
+    <h1>{{ trip.start }} to {{ trip.finish }}</h1>
+    <p>{{ trip.distance_miles }} miles, {{ trip.total_gallons }} gallons,
+      <strong>${{ trip.total_fuel_cost|floatformat:2 }}</strong> of fuel</p>
+    <table>
+      <tr><th>Stop</th><th>Mile</th><th>Station</th><th>Address</th><th>Price</th><th>Gallons</th><th>Cost</th></tr>
+      <tr>
+        <td>Start</td><td>0</td><td colspan="2">Fuel in the tank at the start, at the average price</td>
+        <td>${{ trip.starting_fuel.price_per_gallon|floatformat:3 }}</td>
+        <td>{{ trip.starting_fuel.gallons }}</td>
+        <td>${{ trip.starting_fuel.cost|floatformat:2 }}</td>
+      </tr>
+      {% for stop in trip.fuel_stops %}
+      <tr>
+        <td>{{ forloop.counter }}</td><td>{{ stop.mile }}</td><td>{{ stop.name }}</td>
+        <td>{{ stop.address }}, {{ stop.city }}, {{ stop.state }}</td>
+        <td>${{ stop.price_per_gallon|floatformat:3 }}</td>
+        <td>{{ stop.gallons }}</td>
+        <td>${{ stop.cost|floatformat:2 }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </main>
+
+  {{ trip|json_script:"trip" }}
+  <script>
+    const trip = JSON.parse(document.getElementById("trip").textContent);
+    const map = L.map("map");
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      // The routing service asks us to show the "Fix the map" link.
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
+        '<a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>',
+    }).addTo(map);
+
+    const line = L.geoJSON(trip.route).addTo(map);
+    map.fitBounds(line.getBounds());
+
+    const showLabel = {permanent: true, direction: "top"};
+    const [start, finish] = [trip.route.coordinates[0], trip.route.coordinates.at(-1)];
+    L.circleMarker([start[1], start[0]]).bindTooltip("Start", showLabel).addTo(map);
+    L.circleMarker([finish[1], finish[0]]).bindTooltip("Finish", showLabel).addTo(map);
+    trip.fuel_stops.forEach((stop, i) => {
+      L.marker([stop.lat, stop.lon]).bindTooltip(`${i + 1}: $${stop.price_per_gallon}`, showLabel).addTo(map);
+    });
+  </script>
+</body>
+</html>
